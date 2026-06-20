@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-from src.aeroplanes import Aeroplanes
+from typing import Any
 
 
 class BaseAPIAeroplanes(ABC):
@@ -8,10 +8,10 @@ class BaseAPIAeroplanes(ABC):
     """
 
     @abstractmethod
-    def get_aeroplanes(self, country: str) -> None:
+    def get_aeroplanes(self, country: str) -> str | None:
         """
-        Метод для получения самолётов с характеристиками, принимает: self и страну для локализации самолетов.
-        Не возвращает никакого значения.
+        Абстрактный метод класса BaseAPIAeroplanes для получения самолётов с характеристиками; принимает:
+        self и страну для локализации самолетов. Не возвращает никакого значения.
         """
 
         pass
@@ -22,33 +22,26 @@ class BaseJSONSaver(ABC):
     Абстрактный базовый класс для представления изменения данных в заданном формате.
     """
 
+    @classmethod
     @abstractmethod
-    def add_aeroplane(self, plane: Aeroplanes) -> None:
+    def read_from_file(cls, *args: Any, **kwargs: Any) -> list[dict] | str:
         """
-        Метод для добавления информации о самолетах в json-файл.
-        :param plane: экземпляр класса Aeroplanes,
-        :return: None.
+        Абстрактный метод класса BaseJSONSaver для чтения данных из файла.
+        :param args: любой тип (Any)
+        :param kwargs: любой тип (Any)
+        :return: list[dict]
         """
 
         pass
 
+    @classmethod
     @abstractmethod
-    def gain_aeroplane(self, distinctive_id: str) -> None:
+    def write_to_file(cls, *args: Any, **kwargs: Any) -> None | str:
         """
-        Метод для получения информации о самолетах из json-файла по уникальному идентификатору.
-        :param distinctive_id: уникальный идентификатор в виде строки(str),
-        :return: None.
+        Абстрактный метод класса BaseJSONSaver для записи данных в файла.
+        :param args: любой тип (Any)
+        :param kwargs: любой тип (Any)
+        :return: None
         """
 
         pass
-
-    @abstractmethod
-    def removal_aeroplane(self, distinctive_id: str) -> None:
-        """
-        Метод для удаления информации о самолетах из json-файла по уникальному идентификатору.
-        :param distinctive_id: уникальный идентификатор в виде строки(str),
-        :return: None.
-        """
-
-        pass
-
