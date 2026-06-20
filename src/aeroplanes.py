@@ -19,7 +19,7 @@ class Aeroplanes:
     def __str__(self) -> str:
         """Магический метод, возвращающий строковое отображене объекта класса Aeroplanes"""
 
-        return f"{self.callsign} - {self.state}"
+        return f"{self.callsign} - {self.state} - {self.velocity}"
 
     @classmethod
     def cast_to_object_list(cls, aeroplanes: dict) -> list["Aeroplanes"] | None:
@@ -30,7 +30,7 @@ class Aeroplanes:
         :return: список объектов Aeroplanes или None.
         """
 
-        planes_list = aeroplanes.get("states")
+        planes_list = aeroplanes.get("states", [])
         unique_id_list = [x.unique_id for x in cls.__aeroplanes_list]
         if len(planes_list) > 0:
             for plane in planes_list:
@@ -71,5 +71,3 @@ class Aeroplanes:
         """Геттер возвращает значение приватного атрибута уникального идентификатора"""
 
         return self.__unique_id
-
-
