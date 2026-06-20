@@ -1,6 +1,8 @@
 import json
 import os
 from json import JSONDecodeError
+from typing import Any
+
 from src.aeroplanes import Aeroplanes
 from src.primary_aeroplanes import BaseJSONSaver
 
@@ -14,7 +16,7 @@ class JSONSaver(BaseJSONSaver):
 
     __data_path: str = path_to_file
 
-    def __init__(self):
+    def __init__(self) -> None:
         """
         Метод для инициализации класса JSONSaver. Задает значения атрибутам экземпляра.
         """
@@ -22,21 +24,21 @@ class JSONSaver(BaseJSONSaver):
         super().__init__()
 
     @classmethod
-    def read_from_file(cls) -> list[dict] | str:
+    def read_from_file(cls) -> list[dict] | Any:
         """
         Класс-метод для чтения данных из файла.
         :return: list[dict].
         """
 
         try:
-            with open(cls.__data_path, "r", encoding='utf-8') as file:
+            with open(cls.__data_path, "r", encoding="utf-8") as file:
                 data = json.load(file)
                 return data
         except JSONDecodeError as err:
             return f"{err}"
 
     @classmethod
-    def write_to_file(cls, planes: list[dict]) -> None | str:
+    def write_to_file(cls, planes: list[dict]) -> str:
         """
         Класс-метод для записи данных в файл.
         :param planes: список словарей list,
@@ -44,8 +46,9 @@ class JSONSaver(BaseJSONSaver):
         """
 
         try:
-            with open(cls.__data_path, "w", encoding='utf-8') as file:
+            with open(cls.__data_path, "w", encoding="utf-8") as file:
                 json.dump(planes, file, indent=4, ensure_ascii=False)
+                return "Запись в файл прошла успешно"
         except ValueError as err:
             return f"{err}"
 
@@ -60,8 +63,15 @@ class JSONSaver(BaseJSONSaver):
         if isinstance(data, list):
             for aircraft in data:
                 if plane.unique_id != aircraft["unique_id"]:
-                    data.append({"unique_id": plane.unique_id, "callsign": plane.callsign, "state": plane.state,
-                                 "velocity": plane.velocity, "baro_altitude": plane.baro_altitude})
+                    data.append(
+                        {
+                            "unique_id": plane.unique_id,
+                            "callsign": plane.callsign,
+                            "state": plane.state,
+                            "velocity": plane.velocity,
+                            "baro_altitude": plane.baro_altitude,
+                        }
+                    )
 
             JSONSaver.write_to_file(data)
 
@@ -79,6 +89,9 @@ class JSONSaver(BaseJSONSaver):
                     return Aeroplanes(**aircraft)
                 else:
                     raise ValueError("Самолета с таким идентификатором нет")
+            return None
+        else:
+            raise ValueError("Не получилось извлечь данные")
 
     def removal_aeroplane(self, distinctive_id: str) -> None:
         """
