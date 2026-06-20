@@ -1,3 +1,5 @@
+from typing import Any, Generator
+
 from src.aeroplanes import Aeroplanes
 
 
@@ -26,7 +28,10 @@ def filter_aeroplanes(aeroplanes: list["Aeroplanes"], countries_list: list[str])
 
     return aeroplanes_by_country
 
-def get_aeroplanes_by_altitude(aero_planes: list["Aeroplanes"], altitude_range: list[str]) -> list["Aeroplanes"] | None:
+
+def get_aeroplanes_by_altitude(
+    aero_planes: list["Aeroplanes"], altitude_range: list[str]
+) -> list["Aeroplanes"] | None:
     """
     Функция принимает списки данных о самолетах и список границ диапазона высот полета. Отбирает самолеты, которые
     находятся в указанном диапазоне высоты.
@@ -54,6 +59,7 @@ def get_aeroplanes_by_altitude(aero_planes: list["Aeroplanes"], altitude_range: 
 
     return ranged_planes
 
+
 def sort_aeroplanes_by_choice(aeroplanes_list: list["Aeroplanes"], user_choice: str) -> list["Aeroplanes"]:
     """
     Функция принимает список самолетов и сортирует его либо по скорости, либо по высоте полета.
@@ -70,3 +76,16 @@ def sort_aeroplanes_by_choice(aeroplanes_list: list["Aeroplanes"], user_choice: 
         raise ValueError("Неверный диапазон выбора возможных значений")
 
 
+def display_aeroplanes(aircraft_list: list["Aeroplanes"]) -> Generator[Aeroplanes, Any, None]:
+    """
+    Функция принимает список самолетов и отображает данные по ним.
+    :param aircraft_list: список объектов класса Aeroplanes
+    :return: список данных по самолетам в виде строки (str)
+    """
+
+    if aircraft_list:
+        planes_gen = (x for x in aircraft_list)
+        for plane in planes_gen:
+            yield plane
+    else:
+        raise ValueError("Данные по самолётам не предоставлены")
