@@ -2,10 +2,8 @@ from src.aeroplanes import Aeroplanes
 from src.api_aeroplanes import APIAeroplanes
 from src.utils import display_aeroplanes, filter_aeroplanes, get_aeroplanes_by_altitude, sort_aeroplanes_by_choice
 
-api = APIAeroplanes()
 
-
-def user_interaction() -> None:
+def user_interaction() -> str | None:
     """
     Функция для взаимодействия с пользователем для выбора региона и сортировки данных по самолетам.
     """
@@ -20,6 +18,7 @@ def user_interaction() -> None:
     altitude_range_list = list(map(lambda x: x.strip(), altitude_range.split("-")))
     filtration_criteria = input("Способ сортировки -\n\n- 1) По скорости полета   2) По высоте полета\n\n(1 или 2): ")
 
+    api = APIAeroplanes()
     api.get_aeroplanes(country)
     aeroplanes = api.aeroplanes
     if aeroplanes:
@@ -32,4 +31,10 @@ def user_interaction() -> None:
         top_aeroplanes = sorted_airplanes[:top_n]
 
         for plane in display_aeroplanes(top_aeroplanes):
-            str(plane)
+            print(plane)
+
+    return None
+
+
+if __name__ == "__main__":
+    print(user_interaction())
