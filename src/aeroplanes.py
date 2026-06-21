@@ -12,10 +12,6 @@ class Aeroplanes:
         self.velocity = velocity
         self.baro_altitude = baro_altitude
 
-        for obj in self.__aeroplanes_list:
-            if self.__unique_id != obj.__unique_id:
-                self.__aeroplanes_list.append(self)
-
     def __str__(self) -> str:
         """Магический метод, возвращающий строковое отображене объекта класса Aeroplanes"""
 
@@ -30,15 +26,25 @@ class Aeroplanes:
         :return: список объектов Aeroplanes или None.
         """
 
-        planes_list = aeroplanes.get("states", [])
-        unique_id_list = [x.unique_id for x in cls.__aeroplanes_list]
-        if len(planes_list) > 0:
-            for plane in planes_list:
-                if plane[0] not in unique_id_list:
-                    cls.__aeroplanes_list.append(Aeroplanes(plane[0], plane[1], plane[2], plane[9], plane[7]))
-            return cls.__aeroplanes_list
-        else:
+        planes_list = aeroplanes.get("states") or []
+        if not planes_list:
             raise ValueError("Данные по самолётам не предоставлены")
+
+        result: list["Aeroplanes"] = []
+        seen: set[str] = set()
+
+        for plane in planes_list:
+            if not isinstance(plane, list):
+                continue
+
+            uid = plane[0]
+            if uid in seen:
+                continue
+
+            result.append(cls(uid, plane[1], plane[2], plane[9], plane[7]))
+            seen.add(uid)
+
+        return result
 
     @classmethod
     def sort_by_altitude(cls, aeroplanes: list["Aeroplanes"]) -> list["Aeroplanes"]:
