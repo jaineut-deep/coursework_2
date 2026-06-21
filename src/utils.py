@@ -18,13 +18,10 @@ def filter_aeroplanes(aeroplanes: list["Aeroplanes"], countries_list: list[str])
         if not country.isalpha():
             raise ValueError("Некорректные значения названия стран")
     aeroplanes_by_country = []
-    state_set = set()
-    for plane in aeroplanes:
-        state_set.add(plane.state)
-    for country in countries_list:
-        for aeroplane in aeroplanes:
-            if country in state_set and aeroplane.state == country:
-                aeroplanes_by_country.append(aeroplane)
+
+    for aeroplane in aeroplanes:
+        if aeroplane.state in countries_list:
+            aeroplanes_by_country.append(aeroplane)
 
     return aeroplanes_by_country
 
@@ -54,7 +51,7 @@ def get_aeroplanes_by_altitude(
     high_edge = max(float(altitude_range[0]), float(altitude_range[1]))
     ranged_planes = []
     for plane in aero_planes:
-        if low_edge <= plane.baro_altitude <= high_edge:
+        if (plane.baro_altitude is not None) and (low_edge <= plane.baro_altitude <= high_edge):
             ranged_planes.append(plane)
 
     return ranged_planes
