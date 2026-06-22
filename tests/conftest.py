@@ -1,4 +1,5 @@
 import pytest
+
 from src.aeroplanes import Aeroplanes
 
 
@@ -19,9 +20,7 @@ def get_country_list() -> list:
 
 @pytest.fixture
 def get_nominatim_json() -> list[dict]:
-    nominatim_json = [
-        {"boundingbox": ["50", "51", "30", "31"]}
-    ]
+    nominatim_json = [{"boundingbox": ["50", "51", "30", "31"]}]
     return nominatim_json
 
 
@@ -43,17 +42,16 @@ def get_plane_germany() -> Aeroplanes:
 
 @pytest.fixture
 def get_planes_response_empty() -> dict:
-    data = {
-        "time": 1782035945,
-        "states": []
-        }
+    data = {"time": 1782035945, "states": []}
     return data
 
 
 @pytest.fixture
 def get_planes_data_list() -> list:
-    planes_data = [{"unique_id": "Jp", "callsign": "Jp", "state": "Jp", "velocity": 2.3, "baro_altitude": 2.1},
-                   {"unique_id": "Jp", "callsign": "Jp", "state": "Jp", "velocity": 2.3, "baro_altitude": 2.1}]
+    planes_data = [
+        {"unique_id": "Jp", "callsign": "Jp", "state": "Jp", "velocity": 2.3, "baro_altitude": 2.1},
+        {"unique_id": "Jp", "callsign": "Jp", "state": "Jp", "velocity": 2.3, "baro_altitude": 2.1},
+    ]
     return planes_data
 
 
@@ -735,4 +733,45 @@ def get_planes_response() -> dict:
             ],
         ],
     }
+    return data
+
+
+@pytest.fixture
+def get_planes_response_obj() -> list["Aeroplanes"]:
+    data = [
+        Aeroplanes("86cfa0", "ANA715  ", "Japan", 106.06, 1051.56),
+        Aeroplanes("851936", "JAL520  ", "Japan", 8.23, None),
+        Aeroplanes("84d283", "JJP512  ", "Japan", 234.05, 7810.5),
+        Aeroplanes("87457e", "ANA472  ", "Japan", 98.65, 1409.7),
+        Aeroplanes("84d28e", "SFJ69   ", "Japan", 215.61, 8534.4),
+        Aeroplanes("85188c", "JAL149  ", "Japan", 0, None),
+        Aeroplanes("86cee7", "SNJ37   ", "Japan", 2.31, None),
+        Aeroplanes("847114", "FDA327  ", "Japan", 185.96, 5577.84),
+        Aeroplanes("84c068", "JJP984  ", "Japan", 199.37, 10972.8),
+        Aeroplanes("841b6a", "SFJ53   ", "Japan", 199.5, 7719.06),
+        Aeroplanes("8638b0", "ANA638  ", "Japan", 78.62, 457.2),
+        Aeroplanes("8518ae", "JAL637  ", "Japan", 202.71, 5935.98),
+        Aeroplanes("8518d0", "JAL190  ", "Japan", 240.25, 8221.98),
+        Aeroplanes("8518f2", "JAL2506 ", "Japan", 215.81, 11582.4),
+        Aeroplanes("8733bc", "ANA36   ", "Japan", 0.77, None),
+        Aeroplanes("a748bc", "DAL281  ", "United States", 225.05, 12192),
+        Aeroplanes("84715c", "JJP409  ", "Japan", 205, 9753.6),
+        Aeroplanes("a126ec", "UAL873  ", "United States", 205.13, 10668),
+        Aeroplanes("781aa8", "CSH896  ", "China", 236.78, 8945.88),
+        Aeroplanes("a126cc", "UAL7    ", "United States", 192.5, 11003.28),
+        Aeroplanes("840a7c", "JAL329  ", "Japan", 227.21, 8534.4),
+        Aeroplanes("aac136", "UAL130  ", "United States", 96.83, 929.64),
+        Aeroplanes("c038ca", "ACA68   ", "Canada", 300.34, 10668),
+        Aeroplanes("c038c8", "ACA60   ", "Canada", 275.55, 10660.38),
+        Aeroplanes("896406", "ETD801  ", "United Arab Emirates", 157.94, 5448.3),
+        Aeroplanes("780a4b", "CPA418  ", "China", 239.63, 9448.8),
+        Aeroplanes("780a66", "CPA870  ", "China", 271.85, 9448.8),
+        Aeroplanes("780a6a", "CRK630  ", "China", 273.45, 9448.8),
+        Aeroplanes("780a89", "CPA581  ", "China", 240.56, 10972.8),
+        Aeroplanes("780a44", "CRK691  ", "China", 219.67, 10363.2),
+        Aeroplanes("896465", "ETD815  ", "United Arab Emirates", 115.88, 1257.3),
+        Aeroplanes("a98c7a", "PAC958  ", "United States", 221.57, 10972.8),
+        Aeroplanes("8460b0", "JAL527  ", "Japan", 1.54, None),
+        Aeroplanes("780aa7", "CRK612  ", "China", 68.05, 83.82),
+    ]
     return data
