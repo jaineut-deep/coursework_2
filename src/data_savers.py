@@ -62,14 +62,14 @@ class JSONSaver(BaseJSONSaver):
         data = JSONSaver.read_from_file()
         if data == []:
             data = [
-                        {
-                            "unique_id": plane.unique_id,
-                            "callsign": plane.callsign,
-                            "state": plane.state,
-                            "velocity": plane.velocity,
-                            "baro_altitude": plane.baro_altitude,
-                        }
-                    ]
+                {
+                    "unique_id": plane.unique_id,
+                    "callsign": plane.callsign,
+                    "state": plane.state,
+                    "velocity": plane.velocity,
+                    "baro_altitude": plane.baro_altitude,
+                }
+            ]
         elif isinstance(data, list) and len(data) > 0:
             for aircraft in data:
                 if plane.unique_id != aircraft["unique_id"]:
@@ -115,5 +115,5 @@ class JSONSaver(BaseJSONSaver):
                 if aircraft["unique_id"] == distinctive_id:
                     data.remove(aircraft)
                     JSONSaver.write_to_file(data)
-                else:
-                    raise ValueError("Самолета с таким идентификатором нет")
+
+            raise ValueError("Самолета с таким идентификатором нет")

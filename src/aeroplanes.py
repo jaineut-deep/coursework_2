@@ -3,7 +3,7 @@ class Aeroplanes:
 
     __aeroplanes_list: list["Aeroplanes"] = []
 
-    def __init__(self, unique_id: str, callsign: str, state: str, velocity: float, baro_altitude: float):
+    def __init__(self, unique_id: str, callsign: str, state: str, velocity: float, baro_altitude: float | None):
         """Метод для инициализации экземпляра класса Aeroplanes. Задает значения атрибутам экземпляра"""
 
         self.__unique_id = unique_id
@@ -56,7 +56,9 @@ class Aeroplanes:
 
         aeroplanes_non_none = [x for x in aeroplanes if x.baro_altitude is not None]
         aeroplanes_none = [x for x in aeroplanes if x.baro_altitude is None]
-        sorted_non_none_planes = sorted(aeroplanes_non_none, key=lambda x: x.baro_altitude, reverse=True)
+        sorted_non_none_planes = sorted(
+            aeroplanes_non_none, key=lambda x: x.baro_altitude, reverse=True  # type: ignore
+        )
 
         return sorted_non_none_planes + aeroplanes_none
 
