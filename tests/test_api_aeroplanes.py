@@ -1,11 +1,13 @@
+from typing import Any
+from unittest.mock import MagicMock, patch
+
 from requests.exceptions import HTTPError
-from unittest.mock import patch, MagicMock
-from src.api_aeroplanes import APIAeroplanes
-import src.api_aeroplanes
 from requests.models import Response
 
+import src.api_aeroplanes
 
-def make_response(json_data, status_ok=True) -> MagicMock:
+
+def make_response(json_data: Any, status_ok: bool = True) -> MagicMock:
     r = MagicMock()
     r.raise_for_status.return_value = None if status_ok else None
     r.json.return_value = json_data
@@ -13,8 +15,9 @@ def make_response(json_data, status_ok=True) -> MagicMock:
 
 
 @patch("src.api_aeroplanes.get")
-def test_get_aeroplanes_success(mock_get: MagicMock, get_country: str, get_nominatim_json: list[dict],
-                                get_opensky_json: dict) -> None:
+def test_get_aeroplanes_success(
+    mock_get: MagicMock, get_country: str, get_nominatim_json: list[dict], get_opensky_json: dict
+) -> None:
 
     mock_get.side_effect = [
         make_response(get_nominatim_json),
@@ -35,7 +38,7 @@ def test_get_aeroplanes_success(mock_get: MagicMock, get_country: str, get_nomin
 
 
 @patch("src.api_aeroplanes.get")
-def test_get_aeroplanes_nominatim_connection_error(mock_get) -> None:
+def test_get_aeroplanes_nominatim_connection_error(mock_get: MagicMock) -> None:
     mock_get.side_effect = ConnectionError("no connection")
 
     dummy_self = type("Dummy", (), {})()
@@ -50,7 +53,7 @@ def test_get_aeroplanes_nominatim_connection_error(mock_get) -> None:
 
 
 @patch("src.api_aeroplanes.get")
-def test_get_aeroplanes_opensky_http_error(mock_get) -> None:
+def test_get_aeroplanes_opensky_http_error(mock_get: MagicMock) -> None:
     resp = Response()
     resp.status_code = 500
     mock_get.side_effect = [
@@ -64,5 +67,5 @@ def test_get_aeroplanes_opensky_http_error(mock_get) -> None:
     dummy_self.aeroplanes = None
 
     result = src.api_aeroplanes.APIAeroplanes.get_aeroplanes(dummy_self, "Germany")
-    assert "HTTP 500" in result
+    assert result == "HTTP 500"
     assert mock_get.call_count == 2

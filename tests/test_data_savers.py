@@ -1,5 +1,6 @@
 import json
 import os
+
 from src.aeroplanes import Aeroplanes
 from src.data_savers import JSONSaver
 
@@ -45,8 +46,9 @@ def test_add_plane(get_plane_japan: Aeroplanes, get_plane_germany: Aeroplanes) -
     with open(path_to_data, "r", encoding="utf8") as file:
         data = json.load(file)
 
-    assert data == [{"unique_id": "86cfa0", "callsign": "ANA715  ", "state": "Japan", "velocity": 106.06,
-                     "baro_altitude": 1051.56}]
+    assert data == [
+        {"unique_id": "86cfa0", "callsign": "ANA715  ", "state": "Japan", "velocity": 106.06, "baro_altitude": 1051.56}
+    ]
 
     json_process.add_aeroplane(get_plane_germany)
 
@@ -54,9 +56,20 @@ def test_add_plane(get_plane_japan: Aeroplanes, get_plane_germany: Aeroplanes) -
         second_data = json.load(file)
 
     assert second_data == [
-        {"unique_id": "86cfa0", "callsign": "ANA715  ", "state": "Japan", "velocity": 106.06, "baro_altitude": 1051.56},
-        {"unique_id": "91dma5", "callsign": "DEU895  ", "state": "Germany", "velocity": 254.06,
-         "baro_altitude": 8051.56}
+        {
+            "unique_id": "86cfa0",
+            "callsign": "ANA715  ",
+            "state": "Japan",
+            "velocity": 106.06,
+            "baro_altitude": 1051.56,
+        },
+        {
+            "unique_id": "91dma5",
+            "callsign": "DEU895  ",
+            "state": "Germany",
+            "velocity": 254.06,
+            "baro_altitude": 8051.56,
+        },
     ]
 
     with open(path_to_data, "w", encoding="utf8") as file:
@@ -75,9 +88,7 @@ def test_get_aeroplane(get_plane_japan: Aeroplanes, get_plane_germany: Aeroplane
 
     plane = json_process.gain_aeroplane("91dma5")
 
-    assert plane.unique_id == "91dma5"
-    assert plane.callsign == "DEU895  "
-    assert plane.state == "Germany"
+    assert str(plane) == "DEU895   - Germany - 254.06"
 
     with open(path_to_data, "w", encoding="utf8") as file:
         json.dump([], file)
